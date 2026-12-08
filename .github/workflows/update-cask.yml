@@ -1,0 +1,36 @@
+name: Update Noscratch cask
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-cask
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point the cask at the published release
+        run: .github/scripts/update-cask.sh
+      - name: Check the cask
+        run: |
+          if git diff --quiet; then exit 0; fi
+          brew tap nowly-lab/tap "$GITHUB_WORKSPACE"
+          cp Casks/noscratch.rb "$(brew --repository nowly-lab/tap)/Casks/noscratch.rb"
+          brew style --cask nowly-lab/tap/noscratch
+          brew audit --cask --online nowly-lab/tap/noscratch
+      - name: Commit
+        run: |
+          if git diff --quiet; then exit 0; fi
+          version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/noscratch.rb)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "noscratch $version"
+          git push
