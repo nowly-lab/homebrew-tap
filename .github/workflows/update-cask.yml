@@ -24,6 +24,7 @@ jobs:
           if git diff --quiet; then exit 0; fi
           brew tap nowly-lab/tap "$GITHUB_WORKSPACE"
           cp Casks/noscratch.rb "$(brew --repository nowly-lab/tap)/Casks/noscratch.rb"
+          brew trust --cask nowly-lab/tap/noscratch
           brew style --cask nowly-lab/tap/noscratch
           brew audit --cask --online nowly-lab/tap/noscratch
       - name: Commit
