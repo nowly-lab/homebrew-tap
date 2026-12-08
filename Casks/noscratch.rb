@@ -4,7 +4,7 @@ cask "noscratch" do
 
   url "https://noscratch.nowly.co.jp/releases/versions/#{version}/Noscratch-#{version}-arm64.dmg"
   name "Noscratch"
-  desc "Turn Slack, Chatwork, Gmail, X and Teams threads into Mac terminal work"
+  desc "Turn Slack, Chatwork, Gmail, X and Teams threads into terminal work"
   homepage "https://noscratch.nowly.co.jp/"
 
   livecheck do
@@ -16,7 +16,7 @@ cask "noscratch" do
 
   auto_updates true
   depends_on arch: :arm64
-  depends_on macos: ">= :monterey"
+  depends_on macos: :monterey
 
   app "Noscratch.app"
 
