@@ -20,12 +20,27 @@ cask "noscratch" do
 
   app "Noscratch.app"
 
-  uninstall launchctl: "com.nowly.slack-terminal.server",
-            quit:      "com.nowly.slack-terminal"
+  # `slack-terminal stop` marks the service explicitly stopped, so neither the running app nor the
+  # Chrome extension starts it again; launchctl and quit then remove what is left.
+  uninstall early_script: {
+              executable:   "/bin/sh",
+              args:         [
+                "-c",
+                'cli="$HOME/Library/Application Support/Slack Terminal/bin/slack-terminal"; ' \
+                '[ ! -x "$cli" ] || "$cli" stop',
+              ],
+              must_succeed: false,
+            },
+            launchctl:    "com.nowly.slack-terminal.server",
+            quit:         "com.nowly.slack-terminal"
 
   zap trash: [
     "~/Library/Application Support/Google/Chrome/NativeMessagingHosts/com.nowly.slack_terminal.json",
     "~/Library/Application Support/Slack Terminal",
+    "~/Library/Caches/com.nowly.slack-terminal.ShipIt",
+    "~/Library/Caches/slack-terminal-updater",
+    "~/Library/HTTPStorages/com.nowly.slack-terminal",
     "~/Library/Preferences/com.nowly.slack-terminal.plist",
+    "~/Library/Saved Application State/com.nowly.slack-terminal.savedState",
   ]
 end
