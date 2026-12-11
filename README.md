@@ -10,8 +10,11 @@ brew install --cask nowly-lab/tap/noscratch
 
 Noscratch for Mac (Apple silicon, macOS 12 or later), signed with nowly's Developer ID and notarized by Apple, downloaded from <https://noscratch.nowly.co.jp>.
 
+It installs into your own `~/Applications/Noscratch.app`, not `/Applications`, so it needs no administrator rights (`--appdir` does not change this). The app updates itself and runs its background service from there.
+
 - **Updates**: the app updates itself, so the cask says `auto_updates true` and `brew upgrade` leaves it alone (`brew upgrade --greedy` upgrades it anyway).
-- **Already installed from the DMG?** Let Homebrew take over that copy: `brew install --cask --adopt nowly-lab/tap/noscratch`.
+- **Already installed from the DMG?** Move `Noscratch.app` into `~/Applications` first, then let Homebrew take over that copy: `brew install --cask --adopt nowly-lab/tap/noscratch`.
+- **Installed with Homebrew into `/Applications` before December 11, 2026?** It stays there until you run `brew reinstall --cask nowly-lab/tap/noscratch`, which moves it to `~/Applications`. Like an uninstall, this stops the background service and ends any reply still running; press the app's start button once afterwards.
 - **Uninstall**: `brew uninstall --cask noscratch` stops the Noscratch background service (`slack-terminal stop`, so neither the app nor the Chrome extension starts it again) and quits the app, which ends any reply still running. After installing it again, press the app's start button once. `brew uninstall --zap --cask noscratch` also deletes its settings and connection data (`~/Library/Application Support/Slack Terminal`, the Chrome native messaging host manifest and the preferences).
 
 ## How the cask stays current

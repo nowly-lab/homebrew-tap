@@ -18,7 +18,8 @@ cask "noscratch" do
   depends_on arch: :arm64
   depends_on macos: :monterey
 
-  app "Noscratch.app"
+  # The person's own ~/Applications: no administrator rights, and the app still updates itself there.
+  app "Noscratch.app", target: "~/Applications/Noscratch.app"
 
   # `slack-terminal stop` marks the service explicitly stopped, so neither the running app nor the
   # Chrome extension starts it again; launchctl and quit then remove what is left.
