@@ -44,4 +44,9 @@ cask "noscratch" do
     "~/Library/Preferences/com.nowly.slack-terminal.plist",
     "~/Library/Saved Application State/com.nowly.slack-terminal.savedState",
   ]
+
+  caveats <<~EOS
+    Noscratch is installed in ~/Applications. If another Noscratch.app is in /Applications,
+    quit it and delete it, so that only one copy runs and updates itself.
+  EOS
 end
