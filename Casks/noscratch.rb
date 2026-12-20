@@ -1,6 +1,6 @@
 cask "noscratch" do
-  version "0.6.12"
-  sha256 "69177d8f883d100f671c69f10ed68791826f365c590e0f975ea4d419faa6f93e"
+  version "0.6.13"
+  sha256 "a1dcc7233850343fc70041bccb8760e26bef1b90dad441465090ef8ed87b2ddb"
 
   url "https://noscratch.nowly.co.jp/releases/versions/#{version}/Noscratch-#{version}-arm64.dmg"
   name "Noscratch"
